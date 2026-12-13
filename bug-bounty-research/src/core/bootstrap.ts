@@ -13,6 +13,7 @@
 
 import type {McpServer} from '@modelcontextprotocol/sdk/server/mcp.js';
 import {StdioServerTransport} from '@modelcontextprotocol/sdk/server/stdio.js';
+import {pathToFileURL} from 'node:url';
 
 import {type ConfigSpec, type CoreConfig, loadCoreConfig, SHARED_TOKEN_VAR} from './config.js';
 import {configureNetwork} from './http.js';
@@ -81,7 +82,7 @@ export async function serveOverStdio(options: BootstrapOptions): Promise<void> {
  * caller's `import.meta.url`; importing the module for its exports must not start it.
  */
 export function runIfEntrypoint(moduleUrl: string, options: BootstrapOptions): void {
-  if (process.argv[1] === undefined || moduleUrl !== `file://${process.argv[1]}`) {
+  if (process.argv[1] === undefined || moduleUrl !== pathToFileURL(process.argv[1]).href) {
     return;
   }
   serveOverStdio(options).catch((error: unknown) => {

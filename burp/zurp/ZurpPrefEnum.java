@@ -12,6 +12,7 @@ import burp.api.montoya.core.ToolType;
 public enum ZurpPrefEnum {
   ACCESS_TOKEN("Access Token"),
   API_BASE_URL("API Base URL"),
+  INSECURE_TLS("Insecure TLS"),
   LOG_LEVEL("Log Level"),
   ORGANIZER_PUSH("Send PoCs to Organizer");
 
@@ -25,6 +26,12 @@ public enum ZurpPrefEnum {
 
   /** The API host. Only change this if you are told to. */
   public static final String API_BASE_URL_DEFAULT = "https://api.facebook.com/";
+
+  /**
+   * Off, so the access token is only sent to a server whose certificate checks out. The setting is
+   * for an API Base URL behind a private CA, and matches INSECURE_TLS in the MCP servers.
+   */
+  public static final boolean INSECURE_TLS_DEFAULT = false;
 
   /** Per-fetcher kill switch, keyed off the fetcher's own data type name. */
   public static final String FETCH_PREFIX = "Fetch: ";

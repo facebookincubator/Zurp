@@ -88,6 +88,11 @@ public class ZurpUtils {
     return readStringPref(ZurpPrefEnum.API_BASE_URL.getValue(), ZurpPrefEnum.API_BASE_URL_DEFAULT);
   }
 
+  /** Whether Zurp's own API calls accept a certificate that does not verify. */
+  public static boolean isInsecureTlsEnabled() {
+    return readBoolPref(ZurpPrefEnum.INSECURE_TLS.getValue(), ZurpPrefEnum.INSECURE_TLS_DEFAULT);
+  }
+
   /** Empty when unset, since a caller can do nothing with a token either way. */
   public static String getAccessToken() {
     return readStringPref(ZurpPrefEnum.ACCESS_TOKEN.getValue(), "");

@@ -15,6 +15,15 @@ seeded from outside Burp — see [Setting all of it before Burp starts](#setting
   are gated on the researcher allowlist. A `403` from any of them latches: Zurp stops asking for
   the rest of the session rather than spending your quota being refused.
 
+## Insecure TLS
+
+Off by default. Zurp checks the API server's certificate, because every call carries your access
+token. Turn this on only for an **API Base URL** whose certificate comes from a private CA. It
+affects Zurp's own calls and nothing else in Burp.
+
+If lookups stop with `got no response` in the extension output, a proxy between Burp and the
+internet may be replacing certificates.
+
 ## Background lookups
 
 One checkbox per fetcher, all on by default. Unticking one stops its periodic tick and stops it
@@ -104,6 +113,7 @@ about.
 # Credentials and endpoint.
 export ZURP_ACCESS_TOKEN='EAAB…'                       # no default; nothing works without it
 export ZURP_API_BASE_URL='https://api.facebook.com/'
+export ZURP_INSECURE_TLS='false'
 
 # Zurp's own chatter in Burp's extension output: NONE | VERBOSE | DEBUG
 export ZURP_LOG_LEVEL='NONE'
@@ -149,6 +159,7 @@ whitespace, so a value containing a space cannot be expressed here at all. None 
 ```
 -Dzurp.access.token=EAAB…
 -Dzurp.api.base.url=https://api.facebook.com/
+-Dzurp.insecure.tls=false
 -Dzurp.log.level=DEBUG
 
 -Dzurp.fetch.sparta.findings=true

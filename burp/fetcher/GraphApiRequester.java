@@ -7,6 +7,7 @@
 
 package burp.fetcher;
 
+import burp.api.montoya.http.RequestOptions;
 import burp.api.montoya.http.message.HttpRequestResponse;
 import burp.api.montoya.http.message.requests.HttpRequest;
 import burp.api.montoya.http.message.responses.HttpResponse;
@@ -95,7 +96,7 @@ public class GraphApiRequester {
                 .withBody(jsonBody.toJsonString());
       }
 
-      HttpRequestResponse result = Zurp.http.sendRequest(request);
+      HttpRequestResponse result = Zurp.http.sendRequest(request, requestOptions());
       if (!result.hasResponse()) {
         // Burp attaches no reason to a send that produced nothing; its Logger tab has the detail.
         ZurpLog.error(method + " " + requestUrl + " got no response");
@@ -125,6 +126,15 @@ public class GraphApiRequester {
       ZurpLog.caught(method + " " + requestUrl + " failed", e);
       return new ApiResponse(NOT_ATTEMPTED, null);
     }
+  }
+
+  /**
+   * Burp accepts any upstream certificate unless told otherwise, and every request from here
+   * carries the researcher's access token.
+   */
+  private static RequestOptions requestOptions() {
+    RequestOptions options = RequestOptions.requestOptions();
+    return ZurpUtils.isInsecureTlsEnabled() ? options : options.withUpstreamTLSVerification();
   }
 
   private static final int EXCERPT_LIMIT = 512;

@@ -58,6 +58,7 @@ public class ZurpTabComponent extends JPanel {
     // Create api base url component
     buildPrefComponent(ZurpPrefEnum.API_BASE_URL.getValue(), 100, ZurpUtils.getApiBaseUrl());
 
+    buildInsecureTlsPrefComponent();
     buildLogLevelPrefComponent();
     buildCsrfPrefComponent();
     buildFetcherPrefComponent();
@@ -69,6 +70,16 @@ public class ZurpTabComponent extends JPanel {
     tabs.addTab("SPARTA", buildSpartaComponent());
     tabs.addTab("FBDL", buildFbdlComponent());
     add(tabs, BorderLayout.CENTER);
+  }
+
+  private void buildInsecureTlsPrefComponent() {
+    JPanel panel = new JPanel(new FlowLayout(FlowLayout.CENTER));
+    JCheckBox insecureTls =
+        buildBoolPrefComponent(
+            ZurpPrefEnum.INSECURE_TLS.getValue(), ZurpUtils.isInsecureTlsEnabled());
+    insecureTls.setText("Insecure TLS: do not check the API server's certificate");
+    panel.add(insecureTls);
+    settings.add(panel);
   }
 
   private void buildLogLevelPrefComponent() {

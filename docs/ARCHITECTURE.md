@@ -218,6 +218,7 @@ started without a project file, into memory instead.
 ├─────────────────────────┤├─────────────────────────┤├─────────────────────────┤
 │ Access Token            ││ Meta Object Info records││ CsrfTokenStore          │
 │ API Base URL            ││ Meta Url Info records   ││   fb_dtsg / _ag / lsd   │
+│ Insecure TLS            ││                         ││                         │
 │ Log Level               ││ SPARTA lead records     ││   sprinkle param+version│
 │ 8 × CSRF checkboxes     ││ FBDL run records        ││                         │
 │ 4 × fetcher checkboxes  ││ queue-state lists       ││                         │
@@ -333,9 +334,10 @@ microsecond clock readings — so identifiers that cannot resolve are dropped be
 a leading zero, a `doc_id` the GraphQL fetcher already claimed, and a 16-digit value whose leading
 digits read as a millisecond timestamp near now.
 
-Zurp's own calls go through `api.http()`, so they appear in Burp's **Logger** under tool
-`Extensions` and obey Burp's network settings, including its timeouts and upstream proxy. Logger is
-the first place to look when a fetch misbehaves, and it works regardless of Zurp's own log level.
+Zurp's own calls go through `api.http()`, with the server's certificate checked unless **Insecure
+TLS** is on. They appear in Burp's **Logger** under tool `Extensions` and obey Burp's network
+settings, including its timeouts and upstream proxy. Logger is the first place to look when a fetch
+misbehaves, and it works regardless of Zurp's own log level.
 
 ## Status and known gaps
 
@@ -349,10 +351,6 @@ the first place to look when a fetch misbehaves, and it works regardless of Zurp
   in its query string is both an XController and an Ent — and where the endpoint returns two of the
   same kind, the first wins and the rest are named at DEBUG. Joining them is not an option:
   `controllerName` is handed straight to `SpartaTarget.endpointName`.
-- **Upstream TLS is not verified.** `Http::sendRequest` does not verify by default, and Zurp does
-  not pass `RequestOptions::withUpstreamTLSVerification`, so a non-public CA is accepted. Unlike
-  the `TrustEverythingTrustManager` this replaced, the leniency is scoped to Zurp's own requests
-  rather than installed over the whole JVM.
 - **`dataFailed` is terminal.** A fetch that fails blacklists that FBID for the life of the project
   file, so only a definite answer may land there. Everything that says nothing about the identifier
   — no token typed in yet, a `403`, a `429`, the first two of three attempts — requeues instead.
